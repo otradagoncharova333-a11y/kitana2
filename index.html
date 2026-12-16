@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алина Волкова — Портфолио спортсменки</title>
+<style>
+  /* ===== CSS ПЕРЕМЕННЫЕ И ТЕМЫ ===== */
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a25;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a0a0b0;
+    --accent: #ff2e63;
+    --accent-glow: rgba(255, 46, 99, 0.4);
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --knife-color: #e8e8f0;
+    --transition-speed: 0.4s;
+  }
+
+  [data-theme="light"] {
+    --bg-primary: #f5f5f7;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a25;
+    --text-secondary: #5a5a6e;
+    --accent: #ff2e63;
+    --accent-glow: rgba(255, 46, 99, 0.25);
+    --border: rgba(0, 0, 0, 0.08);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    --knife-color: #1a1a25;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+    transition: background var(--transition-speed) ease,
+                color var(--transition-speed) ease;
+  }
+
+  /* ===== КАСТОМНЫЙ КУРСОР ===== */
+  .cursor-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+    transition: width 0.2s, height 0.2s;
+  }
+
+  .knife-trail {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(10, 10, 15, 0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition-speed) ease;
+  }
+
+  [data-theme="light"] header {
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--accent), #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .theme-toggle {
+    width: 50px;
+    height: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    position: relative;
+    cursor: none;
+    transition: all var(--transition-speed) ease;
+  }
+
+  .theme-toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 50%;
+    transition: transform var(--transition-speed) ease;
+  }
+
+  [data-theme="light"] .theme-toggle::after {
+    transform: translateX(22px);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 span {
+    display: block;
+    background: linear-gradient(135deg, var(--text-primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero .slogan {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero .cta {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: none;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hero .cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px var(--accent-glow);
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .gallery-item {
+    aspect-ratio: 4/5;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.08);
+  }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    gap: 1rem;
+  }
+
+  .gallery-placeholder svg {
+    width: 48px;
+    height: 48px;
+    opacity: 0.5;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .about-text p {
+    margin-bottom: 1.5rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    padding: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+  }
+
+  .stat-card .number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-card .label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  /* ===== CONTACTS ===== */
+  .contacts {
+    text-align: center;
+  }
+
+  .contacts .section-title {
+    display: inline-block;
+  }
+
+  .contacts .section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .social-link {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    text-decoration: none;
+    cursor: none;
+    transition: all 0.3s ease;
+  }
+
+  .social-link:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 15px 30px var(--accent-glow);
+    border-color: var(--accent);
+  }
+
+  .social-link svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    color: var(--text-secondary);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.05rem;
+  }
+
+  .contact-item svg {
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== АДАПТИВНОСТЬ ===== */
+  @media (max-width: 900px) {
+    header {
+      padding: 1rem 1.5rem;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .about-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    section {
+      padding: 4rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-info {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero .cta {
+      padding: 0.9rem 2rem;
+    }
+
+    /* На мобильных возвращаем стандартный курсор */
+    body {
+      cursor: auto;
+    }
+    .cursor-dot, .knife-trail {
+      display: none;
+    }
+    .gallery-item, .social-link, .hero .cta, .theme-toggle {
+      cursor: pointer;
+    }
+  }
+
+  /* ===== АНИМАЦИИ ПОЯВЛЕНИЯ ===== */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+</style>
+</head>
+<body>
+
+<!-- Кастомный курсор -->
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">ALINA VOLKOVA</div>
+  <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1><span>СИЛА.</span><span>ГРАЦИЯ.</span><span>ПОБЕДА.</span></h1>
+  <p class="slogan">Профессиональная спортсменка. Многократная чемпионка. Путь к вершине начинается с первого шага.</p>
+  <a href="#gallery" class="cta">Смотреть портфолио</a>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 class="section-title">Галерея</h2>
+  <div class="gallery">
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>Фото 1</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>Фото 2</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>Фото 3</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>Фото 4</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>Фото 5</span>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>Фото 6</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">Обо мне</h2>
+  <div class="about-content">
+    <div class="about-text">
+      <p>Меня зовут Алина Волкова. Уже более 12 лет я посвятила себя профессиональному спорту. Мой путь начался в маленькой секции, а сегодня я представляю страну на международных соревнованиях.</p>
+      <p>За эти годы я научилась главному — дисциплина побеждает талант, когда талант не работает. Каждая тренировка, каждая капля пота приближают меня к цели.</p>
+      <p>Я верю, что спорт — это не только медали. Это характер, воля и умение вставать после любого падения.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="number">12+</div>
+        <div class="label">Лет в спорте</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">47</div>
+        <div class="label">Медалей</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">8</div>
+        <div class="label">Золотых</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">∞</div>
+        <div class="label">Мотивации</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" class="contacts">
+  <h2 class="section-title">Контакты</h2>
+  <div class="socials">
+    <a href="#" class="social-link" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a href="#" class="social-link" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+    </a>
+    <a href="#" class="social-link" aria-label="VK">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.435-.194c.135-.148.13-.427.13-.427s-.019-1.307.578-1.499c.588-.19 1.341 1.26 2.141 1.818.605.422 1.064.33 1.064.33l2.137-.03s1.117-.069.588-.954c-.043-.072-.307-.651-1.58-1.842-1.332-1.243-1.153-1.04.45-3.194.978-1.31 1.37-2.108 1.247-2.451-.117-.325-.84-.239-.84-.239l-2.406.015s-.178-.024-.31.055c-.128.078-.21.26-.21.26s-.38 1.012-.887 1.872c-1.07 1.815-1.5 1.91-1.674 1.797-.407-.265-.305-1.066-.305-1.636 0-1.78.27-2.523-.525-2.715-.264-.064-.458-.106-1.133-.113-.866-.009-1.597.003-2.01.205-.276.135-.488.435-.36.452.16.021.522.098.714.359.248.337.24 1.093.24 1.093s.142 2.098-.333 2.358c-.326.179-.773-.186-1.733-1.85-.492-.852-.863-1.793-.863-1.793s-.072-.176-.2-.27c-.155-.115-.372-.151-.372-.151l-2.286.015s-.343.01-.47.158c-.112.133-.009.407-.009.407s1.788 4.18 3.808 6.285c1.853 1.93 3.955 1.809 3.955 1.809h.952z"/></svg>
+    </a>
+  </div>
+  <div class="contact-info">
+    <div class="contact-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>alina.volkova@sport.ru</span>
+    </div>
+    <div class="contact-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>+7 (999) 123-45-67</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Алина Волкова. Все права защищены.
+</footer>
+
+<script>
+  /* ===== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ===== */
+  const themeToggle = document.getElementById('themeToggle');
+  const htmlEl = document.documentElement;
+
+  // Восстанавливаем тему из localStorage
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  htmlEl.setAttribute('data-theme', savedTheme);
+
+  themeToggle.addEventListener('click', () => {
+    const current = htmlEl.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    htmlEl.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+
+  /* ===== КАСТОМНЫЙ КУРСОР ===== */
+  const cursorDot = document.getElementById('cursorDot');
+  let mouseX = 0, mouseY = 0;
+  let cursorX = 0, cursorY = 0;
+
+  // Плавное следование точки за курсором
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animateCursor() {
+    // Плавная интерполяция (lerp)
+    cursorX += (mouseX - cursorX) * 0.25;
+    cursorY += (mouseY - cursorY) * 0.25;
+    cursorDot.style.left = cursorX + 'px';
+    cursorDot.style.top = cursorY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  /* ===== ШЛЕЙФ ИЗ НОЖЕЙ ===== */
+  // SVG ножа (inline, чтобы адаптировать цвет через currentColor)
+  const knifeSVG = `
+    <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 28 L14 18 L16 20 L6 30 Z" fill="currentColor" opacity="0.9"/>
+      <path d="M14 18 L26 6 Q28 4 26 4 L24 4 Q22 4 20 6 L12 16 Z" fill="currentColor"/>
+      <path d="M14 18 L26 6" stroke="rgba(255,255,255,0.4)" stroke-width="0.5" fill="none"/>
+      <circle cx="13" cy="19" r="1.2" fill="currentColor"/>
+    </svg>
+  `;
+
+  let lastX = 0, lastY = 0;
+  let lastAngle = 0;
+  let lastSpawnTime = 0;
+  const SPAWN_INTERVAL = 40; // мс между ножами
+  const KNIFE_LIFETIME = 800; // мс жизни ножа
+
+  document.addEventListener('mousemove', (e) => {
+    const now = performance.now();
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    // Создаём нож только если мышь достаточно сдвинулась и прошло время
+    if (distance > 8 && now - lastSpawnTime > SPAWN_INTERVAL) {
+      spawnKnife(e.clientX, e.clientY, dx, dy);
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastSpawnTime = now;
+    }
+  });
+
+  function spawnKnife(x, y, dx, dy) {
+    const knife = document.createElement('div');
+    knife.className = 'knife-trail';
+    knife.innerHTML = knifeSVG;
+    knife.style.color = 'var(--knife-color)';
+    knife.style.left = x + 'px';
+    knife.style.top = y + 'px';
+
+    // Угол наклона по направлению движения
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI + 45;
+    knife.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(1)`;
+    knife.style.opacity = '1';
+    knife.style.transition = `transform ${KNIFE_LIFETIME}ms ease-out, opacity ${KNIFE_LIFETIME}ms ease-out`;
+
+    document.body.appendChild(knife);
+
+    // Запускаем анимацию в следующем кадре
+    requestAnimationFrame(() => {
+      knife.style.transform = `translate(-50%, -50%) rotate(${angle + 20}deg) scale(0.3)`;
+      knife.style.opacity = '0';
+    });
+
+    // Удаляем элемент после анимации
+    setTimeout(() => {
+      if (knife.parentNode) knife.parentNode.removeChild(knife);
+    }, KNIFE_LIFETIME);
+  }
+
+  /* ===== ПЛАВНОЕ ПОЯВЛЕНИЕ СЕКЦИЙ ПРИ СКРОЛЛЕ ===== */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('fade-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
